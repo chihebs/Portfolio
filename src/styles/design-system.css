@@ -1,0 +1,75 @@
+/* Design tokens & utility classes */
+
+:root {
+  --color-bg-primary: #050505;
+  --color-bg-secondary: #0f0f12;
+  --color-accent-purple: #7c5cff;
+  --color-accent-blue: #5b8cff;
+  --color-accent-pink: #c084fc;
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--color-accent-purple) 0%,
+    var(--color-accent-blue) 50%,
+    var(--color-accent-pink) 100%
+  );
+
+  --gradient-glow: radial-gradient(
+    ellipse at center,
+    rgba(124, 92, 255, 0.35) 0%,
+    rgba(91, 140, 255, 0.15) 40%,
+    transparent 70%
+  );
+
+  --shadow-glow: 0 0 60px rgba(124, 92, 255, 0.25);
+  --shadow-glow-sm: 0 0 30px rgba(124, 92, 255, 0.2);
+
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 20px;
+
+  --spacing-section: clamp(4rem, 10vw, 8rem);
+  --spacing-container: clamp(1rem, 5vw, 2rem);
+
+  --text-display: clamp(3rem, 12vw, 8rem);
+  --text-h1: clamp(2.5rem, 6vw, 4.5rem);
+  --text-h2: clamp(2rem, 4vw, 3rem);
+  --text-h3: clamp(1.5rem, 3vw, 2rem);
+  --text-body: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+}
+
+@utility glass-card {
+  background: rgba(15, 15, 18, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1.25rem;
+}
+
+@utility gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility section-padding {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+
+@utility container-custom {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-container);
+  padding-right: var(--spacing-container);
+}
